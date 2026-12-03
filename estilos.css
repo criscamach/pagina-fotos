@@ -1,0 +1,226 @@
+/* ============ RESETEO BÁSICO ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============ ESTILOS GENERALES ============ */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #222;
+}
+
+section {
+    padding: 4rem 2rem;
+}
+
+/* ============ MENÚ DE NAVEGACIÓN ============ */
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+}
+
+.menu ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #e8b04b;
+}
+
+/* ============ SECCIÓN INICIO (HERO) ============ */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('img/hero.jpg') center/cover no-repeat;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.btn-hero {
+    margin-top: 2rem;
+    padding: 0.8rem 2rem;
+    background: #e8b04b;
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+}
+
+.btn-hero:hover {
+    background: #d49a35;
+}
+
+/* ============ SECCIÓN PORTAFOLIO ============ */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.galeria img {
+    width: 100%;
+    height: auto;              /* La imagen conserva su proporción completa */
+    object-fit: contain;       /* Se ve entera, sin recortes */
+    border-radius: 8px;
+    transition: transform 0.4s;
+    cursor: pointer;
+}
+
+.galeria img:hover {
+    transform: scale(1.15);    /* Zoom más notorio al pasar el mouse */
+    z-index: 10;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ============ SECCIÓN SERVICIOS ============ */
+.servicios {
+    background: #f4f4f4;
+}
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+}
+
+.tarjeta .icono {
+    font-size: 3rem;
+}
+
+.tarjeta h3 {
+    margin: 1rem 0 0.5rem;
+    color: #222;
+}
+
+/* ============ SECCIÓN CONTACTO ============ */
+.contacto {
+    text-align: center;
+}
+
+.contacto p {
+    margin-bottom: 2rem;
+}
+
+.botones-contacto {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.9rem 2.5rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+}
+
+.whatsapp { background: #25D366; }
+.instagram { background: #E1306C; }
+.facebook  { background: #1877F2; }
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* ============ PIE DE PÁGINA ============ */
+.pie {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* ============ AJUSTES PARA CELULAR ============ */
+@media (max-width: 768px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .menu ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+}
+/* ============ LIGHTBOX (pantalla completa) ============ */
+.lightbox {
+    display: none;              /* Oculto por defecto */
+    position: fixed;            /* Fijo, cubre toda la pantalla */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 200;               /* Por encima de todo, incluso del menú */
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;           /* Indica que clic cierra */
+}
+
+.lightbox.activo {
+    display: flex;              /* Se muestra cuando tiene la clase "activo" */
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
